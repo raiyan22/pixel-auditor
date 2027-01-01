@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pixel-audit"
+version = "0.1.0"
+description = "Check a computer-use agent's click before it lands: faint injected text in the screenshot, invisible overlays, intent mismatches and spoofed Set-of-Mark labels."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Md Raiyanul Islam" }]
+license = { file = "LICENSE" }
+keywords = ["computer-use", "agents", "prompt-injection", "clickjacking", "set-of-mark", "ai-security"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = ["numpy>=1.24", "pillow>=10.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+browser = ["playwright>=1.40"]
+
+[project.scripts]
+pixel-audit = "pixel_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pixel_audit = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
